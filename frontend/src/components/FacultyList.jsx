@@ -195,40 +195,41 @@ useEffect(() => {
             <p className="text-ink-soft text-sm mt-1">{faculty.length} professors on file</p>
 
             {stats && (
-              <div className="flex flex-wrap items-center gap-2 mt-4">
-                <div className="inline-flex items-center gap-2 rounded-full bg-white border border-rule px-3.5 py-1.5 text-xs sm:text-sm text-ink-soft shadow-sm">
-                  <span className="w-2 h-2 rounded-full bg-ivy shrink-0" />
-                  <span>
-                    <span className="text-ink font-medium">{stats.visitors.toLocaleString()}+</span> students
-                  </span>
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 mt-4 max-w-md">
+                <div className="rounded-xl bg-white border border-rule px-3 py-2.5 shadow-sm flex flex-col justify-between">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-ivy shrink-0" />
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-ink-soft">Students</span>
+                  </div>
+                  <p className="font-display text-xl sm:text-2xl text-ink mt-1 leading-none">
+                    {stats.visitors.toLocaleString()}+
+                  </p>
                 </div>
 
                 <Link
                   to="/ratings"
-                  className="group inline-flex items-center gap-1.5 rounded-full bg-white border border-rule px-3.5 py-1.5 text-xs sm:text-sm text-ink-soft shadow-sm hover:border-brass hover:bg-paper-raised/60 active:scale-[0.98] transition-all duration-150"
+                  className="group rounded-xl bg-white border border-rule px-3 py-2.5 shadow-sm flex flex-col justify-between hover:border-brass hover:bg-paper-raised/60 active:scale-[0.98] transition-all duration-150"
                 >
-                  <span className="text-brass">★</span>
-                  <span>
-                    <span className="text-ink font-medium group-hover:text-brass-dark transition-colors">
-                      {stats.ratings.toLocaleString()}
-                    </span>{' '}
-                    ratings
-                  </span>
-                  <span className="text-ink-soft/60 group-hover:text-brass-dark group-hover:translate-x-0.5 transition-all">→</span>
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-brass-dark">★ Ratings</span>
+                    <span className="text-xs text-ink-soft/70 group-hover:text-brass-dark group-hover:translate-x-0.5 transition-all">→</span>
+                  </div>
+                  <p className="font-display text-xl sm:text-2xl text-ink group-hover:text-brass-dark mt-1 leading-none transition-colors">
+                    {stats.ratings.toLocaleString()}
+                  </p>
                 </Link>
 
                 <Link
                   to="/comments"
-                  className="group inline-flex items-center gap-1.5 rounded-full bg-white border border-rule px-3.5 py-1.5 text-xs sm:text-sm text-ink-soft shadow-sm hover:border-ivy hover:bg-paper-raised/60 active:scale-[0.98] transition-all duration-150"
+                  className="group rounded-xl bg-white border border-rule px-3 py-2.5 shadow-sm flex flex-col justify-between hover:border-ivy hover:bg-paper-raised/60 active:scale-[0.98] transition-all duration-150"
                 >
-                  <span className="text-ivy text-xs">❝</span>
-                  <span>
-                    <span className="text-ink font-medium group-hover:text-ivy transition-colors">
-                      {stats.comments.toLocaleString()}
-                    </span>{' '}
-                    comments
-                  </span>
-                  <span className="text-ink-soft/60 group-hover:text-ivy group-hover:translate-x-0.5 transition-all">→</span>
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-ivy">❝ Comments</span>
+                    <span className="text-xs text-ink-soft/70 group-hover:text-ivy group-hover:translate-x-0.5 transition-all">→</span>
+                  </div>
+                  <p className="font-display text-xl sm:text-2xl text-ink group-hover:text-ivy mt-1 leading-none transition-colors">
+                    {stats.comments.toLocaleString()}
+                  </p>
                 </Link>
               </div>
             )}
@@ -244,34 +245,56 @@ useEffect(() => {
         </div>
 
 
-        <div className="flex flex-col sm:flex-row gap-3 mb-6">
+        <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 mb-5 sm:mb-6">
           <div className="flex-1 relative">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              className="w-4 h-4 text-ink-soft/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            >
+              <circle cx="9" cy="9" r="5.5" />
+              <path d="M13.5 13.5L17 17" strokeLinecap="round" />
+            </svg>
             <input
               value={searchName}
               onChange={e => setSearchName(e.target.value)}
               placeholder="Search by name…"
-              className="w-full rounded-full bg-white border border-rule px-4 sm:pl-10 sm:pr-4 py-3 text-sm outline-none focus:border-brass transition-colors"
+              className="w-full rounded-full bg-white border border-rule pl-10 pr-4 py-2.5 sm:py-3 text-sm outline-none focus:border-brass transition-colors shadow-sm"
             />
           </div>
-          <select
-            value={searchDept}
-            onChange={e => setSearchDept(e.target.value)}
-            className="w-full sm:w-auto rounded-full bg-white border border-rule px-4 py-3 text-sm outline-none focus:border-brass transition-colors"
-          >
-            <option value="">All departments</option>
-            <option value="CHED">Chemical</option>
-            <option value="Chemistry & Biochemistry">Chemistry and Biochem</option>
-            <option value="CED">Civil</option>
-            <option value="CSED">CSED</option>
-            <option value="ECED">ECED</option>
-             <option value="DEIE">DEIE</option>
-            <option value="Humanities">Humanities</option>
-            <option value="Mathematics">Mathematics</option>
-            <option value="MED">Mechanical</option>
-            <option value="BTD">BioTech</option>
-            <option value="Physics">Physics</option>
-  
-          </select>
+          <div className="relative">
+            <select
+              value={searchDept}
+              onChange={e => setSearchDept(e.target.value)}
+              className="w-full sm:w-auto appearance-none rounded-full bg-white border border-rule pl-4 pr-9 py-2.5 sm:py-3 text-sm outline-none focus:border-brass transition-colors shadow-sm"
+            >
+              <option value="">All departments</option>
+              <option value="CHED">Chemical</option>
+              <option value="Chemistry & Biochemistry">Chemistry and Biochem</option>
+              <option value="CED">Civil</option>
+              <option value="CSED">CSED</option>
+              <option value="ECED">ECED</option>
+              <option value="DEIE">DEIE</option>
+              <option value="Humanities">Humanities</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="MED">Mechanical</option>
+              <option value="BTD">BioTech</option>
+              <option value="Physics">Physics</option>
+            </select>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              className="w-4 h-4 text-ink-soft/70 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            >
+              <path d="M6 8l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
         </div>
 
         <div className="rounded-2xl bg-white shadow-sm overflow-hidden divide-y divide-rule">
