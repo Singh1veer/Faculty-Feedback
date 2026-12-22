@@ -133,13 +133,13 @@ function FacultyList() {
   const [stats, setStats] = useState(null);
   const isSignedIn = !!localStorage.getItem('access_token');
 
- useEffect(() => {
+  useEffect(() => {
     const deviceToken = getOrCreateDeviceToken();
     fetch(`${import.meta.env.VITE_API_URL}/api/visits`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ deviceToken }),
-    }).catch(() => {});
+    }).catch(() => { });
 
     fetch(`${import.meta.env.VITE_API_URL}/api/stats`)
       .then(res => res.json())
@@ -148,23 +148,23 @@ function FacultyList() {
   }, []);
 
 
-useEffect(() => {
-  setLoading(true);
-  const params = new URLSearchParams();
-  if (searchName) params.append('name', searchName);
-  if (searchDept) params.append('department', searchDept);
-  fetch(`${import.meta.env.VITE_API_URL}/api/faculty?${params.toString()}`)
-    .then(res => {
-      if (!res.ok) throw new Error(`Request failed with status ${res.status}`);
-      return res.json();
-    })
-    .then(data => { setFaculty(data); setLoading(false); })
-    .catch(err => {
-      console.error('Failed to load faculty:', err);
-      setFaculty([]);
-      setLoading(false);
-    });
-}, [searchName, searchDept]);
+  useEffect(() => {
+    setLoading(true);
+    const params = new URLSearchParams();
+    if (searchName) params.append('name', searchName);
+    if (searchDept) params.append('department', searchDept);
+    fetch(`${import.meta.env.VITE_API_URL}/api/faculty?${params.toString()}`)
+      .then(res => {
+        if (!res.ok) throw new Error(`Request failed with status ${res.status}`);
+        return res.json();
+      })
+      .then(data => { setFaculty(data); setLoading(false); })
+      .catch(err => {
+        console.error('Failed to load faculty:', err);
+        setFaculty([]);
+        setLoading(false);
+      });
+  }, [searchName, searchDept]);
 
   function toggleExpand(f) {
     if (expandedId === f.id) {
@@ -195,8 +195,8 @@ useEffect(() => {
             <p className="text-ink-soft text-sm mt-1">{faculty.length} professors on file</p>
 
             {stats && (
-              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-4">
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-white border border-rule px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-sm text-ink-soft shadow-sm whitespace-nowrap">
+              <div className="grid grid-cols-3 sm:inline-flex sm:items-center gap-1.5 sm:gap-2 mt-4">
+                <div className="inline-flex items-center justify-center gap-1 sm:gap-1.5 rounded-full bg-white border border-rule px-2 sm:px-3.5 py-1.5 text-[11px] sm:text-sm text-ink-soft shadow-sm whitespace-nowrap">
                   <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-ivy shrink-0" />
                   <span>
                     <span className="text-ink font-medium">{stats.visitors.toLocaleString()}+</span> students
@@ -205,7 +205,7 @@ useEffect(() => {
 
                 <Link
                   to="/ratings"
-                  className="group inline-flex items-center gap-1 sm:gap-1.5 rounded-full bg-white border border-rule px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-sm text-ink-soft shadow-sm whitespace-nowrap hover:border-brass hover:bg-paper-raised/60 active:scale-[0.98] transition-all duration-150"
+                  className="group inline-flex items-center justify-center gap-1 sm:gap-1.5 rounded-full bg-white border border-rule px-2 sm:px-3.5 py-1.5 text-[11px] sm:text-sm text-ink-soft shadow-sm whitespace-nowrap hover:border-brass hover:bg-paper-raised/60 active:scale-[0.98] transition-all duration-150"
                 >
                   <span className="text-brass">★</span>
                   <span>
@@ -219,7 +219,7 @@ useEffect(() => {
 
                 <Link
                   to="/comments"
-                  className="group inline-flex items-center gap-1 sm:gap-1.5 rounded-full bg-white border border-rule px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-sm text-ink-soft shadow-sm whitespace-nowrap hover:border-ivy hover:bg-paper-raised/60 active:scale-[0.98] transition-all duration-150"
+                  className="group inline-flex items-center justify-center gap-1 sm:gap-1.5 rounded-full bg-white border border-rule px-2 sm:px-3.5 py-1.5 text-[11px] sm:text-sm text-ink-soft shadow-sm whitespace-nowrap hover:border-ivy hover:bg-paper-raised/60 active:scale-[0.98] transition-all duration-150"
                 >
                   <span className="text-ivy text-[10px] sm:text-xs">❝</span>
                   <span>
@@ -264,13 +264,13 @@ useEffect(() => {
             <option value="CED">Civil</option>
             <option value="CSED">CSED</option>
             <option value="ECED">ECED</option>
-             <option value="DEIE">DEIE</option>
+            <option value="DEIE">DEIE</option>
             <option value="Humanities">Humanities</option>
             <option value="Mathematics">Mathematics</option>
             <option value="MED">Mechanical</option>
             <option value="BTD">BioTech</option>
             <option value="Physics">Physics</option>
-  
+
           </select>
         </div>
 
