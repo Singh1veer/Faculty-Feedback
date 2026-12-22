@@ -186,60 +186,62 @@ function FacultyList() {
   return (
     <div className="min-h-screen bg-paper">
       <div className="mx-auto max-w-2xl px-4 sm:px-6 py-8 sm:py-14">
-        <div className="flex items-start justify-between gap-4 mb-6 sm:mb-8">
-          <div className="min-w-0 flex-1">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-oxblood">
-              FACULTY METRICS
-            </p>
-            <h1 className="font-display text-3xl sm:text-4xl text-ink mt-1">The Faculty Files</h1>
-            <p className="text-ink-soft text-sm mt-1">{faculty.length} professors on file</p>
-
-            {stats && (
-              <div className="grid grid-cols-2 sm:inline-flex sm:items-center gap-2 mt-4">
-                <div className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 rounded-full bg-white border border-rule px-3.5 py-1.5 text-xs sm:text-sm text-ink-soft shadow-sm whitespace-nowrap">
-                  <span className="w-2 h-2 rounded-full bg-ivy shrink-0" />
-                  <span>
-                    <span className="text-ink font-medium">{stats.visitors.toLocaleString()}+</span> students
-                  </span>
-                </div>
-
-                <Link
-                  to="/ratings"
-                  className="group inline-flex items-center justify-center gap-1.5 rounded-full bg-white border border-rule px-3.5 py-1.5 text-xs sm:text-sm text-ink-soft shadow-sm whitespace-nowrap hover:border-brass hover:bg-paper-raised/60 active:scale-[0.98] transition-all duration-150"
-                >
-                  <span className="text-brass">★</span>
-                  <span>
-                    <span className="text-ink font-medium group-hover:text-brass-dark transition-colors">
-                      {stats.ratings.toLocaleString()}
-                    </span>{' '}
-                    ratings
-                  </span>
-                  <span className="text-ink-soft/60 group-hover:text-brass-dark group-hover:translate-x-0.5 transition-all">→</span>
-                </Link>
-
-                <Link
-                  to="/comments"
-                  className="group inline-flex items-center justify-center gap-1.5 rounded-full bg-white border border-rule px-3.5 py-1.5 text-xs sm:text-sm text-ink-soft shadow-sm whitespace-nowrap hover:border-ivy hover:bg-paper-raised/60 active:scale-[0.98] transition-all duration-150"
-                >
-                  <span className="text-ivy text-xs">❝</span>
-                  <span>
-                    <span className="text-ink font-medium group-hover:text-ivy transition-colors">
-                      {stats.comments.toLocaleString()}
-                    </span>{' '}
-                    comments
-                  </span>
-                  <span className="text-ink-soft/60 group-hover:text-ivy group-hover:translate-x-0.5 transition-all">→</span>
-                </Link>
-              </div>
+        <div className="mb-6 sm:mb-8">
+          <div className="flex items-start justify-between gap-4">
+            <div className="min-w-0 flex-1">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-oxblood">
+                FACULTY METRICS
+              </p>
+              <h1 className="font-display text-3xl sm:text-4xl text-ink mt-1">The Faculty Files</h1>
+              <p className="text-ink-soft text-sm mt-1">{faculty.length} professors on file</p>
+            </div>
+            {isSignedIn && (
+              <button
+                onClick={signOut}
+                className="font-mono text-xs uppercase tracking-wide text-ink-soft hover:text-oxblood transition-colors duration-150 mt-2 shrink-0"
+              >
+                Sign out
+              </button>
             )}
           </div>
-          {isSignedIn && (
-            <button
-              onClick={signOut}
-              className="font-mono text-xs uppercase tracking-wide text-ink-soft hover:text-oxblood transition-colors duration-150 mt-2 shrink-0"
-            >
-              Sign out
-            </button>
+
+          {stats && (
+            <div className="grid grid-cols-2 w-full sm:w-auto sm:inline-flex sm:items-center gap-2 mt-4">
+              <div className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 rounded-full bg-white border border-rule px-3.5 py-1.5 text-xs sm:text-sm text-ink-soft shadow-sm whitespace-nowrap">
+                <span className="w-2 h-2 rounded-full bg-ivy shrink-0" />
+                <span>
+                  <span className="text-ink font-medium">{stats.visitors.toLocaleString()}+</span> students
+                </span>
+              </div>
+
+              <Link
+                to="/ratings"
+                className="group inline-flex items-center justify-center gap-1.5 rounded-full bg-white border border-rule px-3.5 py-1.5 text-xs sm:text-sm text-ink-soft shadow-sm whitespace-nowrap hover:border-brass hover:bg-paper-raised/60 active:scale-[0.98] transition-all duration-150"
+              >
+                <span className="text-brass">★</span>
+                <span>
+                  <span className="text-ink font-medium group-hover:text-brass-dark transition-colors">
+                    {stats.ratings.toLocaleString()}
+                  </span>{' '}
+                  ratings
+                </span>
+                <span className="text-ink-soft/60 group-hover:text-brass-dark group-hover:translate-x-0.5 transition-all">→</span>
+              </Link>
+
+              <Link
+                to="/comments"
+                className="group inline-flex items-center justify-center gap-1.5 rounded-full bg-white border border-rule px-3.5 py-1.5 text-xs sm:text-sm text-ink-soft shadow-sm whitespace-nowrap hover:border-ivy hover:bg-paper-raised/60 active:scale-[0.98] transition-all duration-150"
+              >
+                <span className="text-ivy text-xs">❝</span>
+                <span>
+                  <span className="text-ink font-medium group-hover:text-ivy transition-colors">
+                    {stats.comments.toLocaleString()}
+                  </span>{' '}
+                  comments
+                </span>
+                <span className="text-ink-soft/60 group-hover:text-ivy group-hover:translate-x-0.5 transition-all">→</span>
+              </Link>
+            </div>
           )}
         </div>
 
