@@ -185,32 +185,58 @@ useEffect(() => {
 
   return (
     <div className="min-h-screen bg-paper">
-      <div className="mx-auto max-w-2xl px-6 py-14">
-        <div className="flex items-start justify-between mb-8">
-          <div>
+      <div className="mx-auto max-w-2xl px-4 sm:px-6 py-8 sm:py-14">
+        <div className="flex items-start justify-between gap-4 mb-6 sm:mb-8">
+          <div className="min-w-0 flex-1">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-oxblood">
               FACULTY METRICS
             </p>
-            <h1 className="font-display text-4xl text-ink mt-1">The Faculty Files</h1>
+            <h1 className="font-display text-3xl sm:text-4xl text-ink mt-1">The Faculty Files</h1>
             <p className="text-ink-soft text-sm mt-1">{faculty.length} professors on file</p>
 
             {stats && (
-                <div className="inline-flex items-center gap-2 mt-4 rounded-full bg-white border border-rule px-4 py-2 text-sm text-ink-soft shadow-sm">
+              <div className="flex flex-wrap items-center gap-2 mt-4">
+                <div className="inline-flex items-center gap-2 rounded-full bg-white border border-rule px-3.5 py-1.5 text-xs sm:text-sm text-ink-soft shadow-sm">
                   <span className="w-2 h-2 rounded-full bg-ivy shrink-0" />
                   <span>
                     <span className="text-ink font-medium">{stats.visitors.toLocaleString()}+</span> students
-                    <span className="text-rule mx-2">·</span>
-                    <span className="text-ink font-medium">{stats.ratings.toLocaleString()}</span> ratings
-                    <span className="text-rule mx-2">·</span>
-                    <span className="text-ink font-medium">{stats.comments.toLocaleString()}</span> comments
                   </span>
                 </div>
-          )}
+
+                <Link
+                  to="/ratings"
+                  className="group inline-flex items-center gap-1.5 rounded-full bg-white border border-rule px-3.5 py-1.5 text-xs sm:text-sm text-ink-soft shadow-sm hover:border-brass hover:bg-paper-raised/60 active:scale-[0.98] transition-all duration-150"
+                >
+                  <span className="text-brass">★</span>
+                  <span>
+                    <span className="text-ink font-medium group-hover:text-brass-dark transition-colors">
+                      {stats.ratings.toLocaleString()}
+                    </span>{' '}
+                    ratings
+                  </span>
+                  <span className="text-ink-soft/60 group-hover:text-brass-dark group-hover:translate-x-0.5 transition-all">→</span>
+                </Link>
+
+                <Link
+                  to="/comments"
+                  className="group inline-flex items-center gap-1.5 rounded-full bg-white border border-rule px-3.5 py-1.5 text-xs sm:text-sm text-ink-soft shadow-sm hover:border-ivy hover:bg-paper-raised/60 active:scale-[0.98] transition-all duration-150"
+                >
+                  <span className="text-ivy text-xs">❝</span>
+                  <span>
+                    <span className="text-ink font-medium group-hover:text-ivy transition-colors">
+                      {stats.comments.toLocaleString()}
+                    </span>{' '}
+                    comments
+                  </span>
+                  <span className="text-ink-soft/60 group-hover:text-ivy group-hover:translate-x-0.5 transition-all">→</span>
+                </Link>
+              </div>
+            )}
           </div>
           {isSignedIn && (
             <button
               onClick={signOut}
-              className="font-mono text-xs uppercase tracking-wide text-ink-soft hover:text-oxblood transition-colors duration-150 mt-2"
+              className="font-mono text-xs uppercase tracking-wide text-ink-soft hover:text-oxblood transition-colors duration-150 mt-2 shrink-0"
             >
               Sign out
             </button>
@@ -224,13 +250,13 @@ useEffect(() => {
               value={searchName}
               onChange={e => setSearchName(e.target.value)}
               placeholder="Search by name…"
-              className="w-full rounded-full bg-white border border-rule pl-10 pr-4 py-3 text-sm outline-none focus:border-brass transition-colors"
+              className="w-full rounded-full bg-white border border-rule px-4 sm:pl-10 sm:pr-4 py-3 text-sm outline-none focus:border-brass transition-colors"
             />
           </div>
           <select
             value={searchDept}
             onChange={e => setSearchDept(e.target.value)}
-            className="rounded-full bg-white border border-rule px-4 py-3 text-sm outline-none focus:border-brass transition-colors"
+            className="w-full sm:w-auto rounded-full bg-white border border-rule px-4 py-3 text-sm outline-none focus:border-brass transition-colors"
           >
             <option value="">All departments</option>
             <option value="CHED">Chemical</option>
@@ -271,9 +297,9 @@ useEffect(() => {
                   type="button"
                   onClick={() => toggleExpand(f)}
                   aria-expanded={isOpen}
-                  className="w-full flex items-center gap-4 px-5 py-4 hover:bg-paper-raised/50 transition-colors duration-150 text-left"
+                  className="w-full flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3.5 sm:py-4 hover:bg-paper-raised/50 transition-colors duration-150 text-left"
                 >
-                  <div className={`w-11 h-11 rounded-full flex items-center justify-center font-mono text-sm font-medium shrink-0 ${colorFor(f.name)}`}>
+                  <div className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center font-mono text-xs sm:text-sm font-medium shrink-0 ${colorFor(f.name)}`}>
                     {initials(f.name)}
                   </div>
                   <div className="flex-1 min-w-0">

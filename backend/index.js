@@ -5,8 +5,9 @@ import pool from "./lib/db.js";
 import supabase from "./lib/supabase.js";
 import rateLimit from 'express-rate-limit';
 const app = express();
+const allowedOrigins = [process.env.FRONTEND_URL, 'http://localhost:5173'].filter(Boolean);
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+  origin: allowedOrigins,
 }));
 app.use(express.json());
 
@@ -320,6 +321,39 @@ app.post('/api/comments', requireAuth,commentLimiter, async (req, res) => {
 });
 
 import { toPublicComment } from './lib/serializers.js';
+
+app.get('/api/comments', async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT c.id, c.faculty_id, c.text, c.semester, c.status, c.created_at,
+              f.name AS faculty_name, f.department AS faculty_department
+       FROM comment c
+       JOIN faculty f ON f.id = c.faculty_id
+       WHERE c.status = 'approved'
+       ORDER BY c.created_at DESC, c.id DESC`
+    );
+    res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Something went wrong' });
+  }
+});
+
+app.get('/api/ratings', async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT r.id, r.faculty_id, r.score, r.created_at,
+              f.name AS faculty_name, f.department AS faculty_department
+       FROM rating r
+       JOIN faculty f ON f.id = r.faculty_id
+       ORDER BY r.created_at DESC, r.id DESC`
+    );
+    res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Something went wrong' });
+  }
+});
 
 app.get('/api/faculty/:id/comments', async (req, res) => {
   try {
